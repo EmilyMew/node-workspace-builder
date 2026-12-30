@@ -24,7 +24,7 @@
     "onCommand:node-workspace-builder.buildProject",
     "onCommand:node-workspace-builder.cleanProject"
   ],
-  "icon": "images/icon.png",
+  "icon": "images/logo.png",
   "main": "./out/extension.js",
   "contributes": {
     "configuration": {
