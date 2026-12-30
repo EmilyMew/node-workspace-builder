@@ -1,8 +1,8 @@
 {
   "name": "node-workspace-builder",
   "displayName": "Node Workspace Builder",
-  "description": "This extension helps you to sync your source code to projects' dependencies folders which depends on it automatically. ",
-  "version": "0.3.0",
+  "description": "Build local Node.js modules and sync their outputs to dependent projects in the same workspace.",
+  "version": "0.4.0",
   "author": "Emily Wang <Emily36107@outlook.com>",
   "publisher": "EmilyWang",
   "repository": {
@@ -10,7 +10,7 @@
     "url": "https://github.com/EmilyMew/node-workspace-builder.git"
   },
   "engines": {
-    "vscode": "^1.56.0"
+    "vscode": "^1.74.0"
   },
   "categories": [
     "Other"
@@ -54,7 +54,10 @@
         "node-workspace-builder.includedPatterns": {
           "type": "array",
           "default": [],
-          "description": "Specify modules to build using regExp patterns. If leave it as an empty array, this extension will build all modules in workspace."
+          "description": "Specify modules to build using regExp patterns. If leave it as an empty array, this extension will build all modules in workspace.",
+          "items": {
+            "type": "string"
+          }
         },
         "node-workspace-builder.showOutput": {
           "type": "boolean",
@@ -63,8 +66,9 @@
         },
         "node-workspace-builder.npmPath": {
           "type": "string",
-          "default": false,
-          "description": "Specify the prefix to load npm."
+          "default": "",
+          "description": "Path to the npm executable, its directory, or the Node.js installation prefix. Defaults to npm on PATH.",
+          "scope": "machine"
         }
       }
     },
@@ -159,22 +163,25 @@
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
-    "test": "npm run compile && node ./out/test/runTest.js"
+    "test": "npm run compile && node --test test/*.test.js"
   },
   "devDependencies": {
-    "@types/copy-paste": "^1.1.30",
-    "@types/glob": "^7.1.3",
-    "@types/mocha": "^2.2.42",
-    "@types/node": "^13.13.15",
-    "@types/semver": "^6.2.1",
-    "@types/vscode": "^1.56.0",
-    "tslint": "^5.18.0",
-    "typescript": "^3.9.7",
-    "vscode-test": "^1.4.0"
+    "@types/cross-spawn": "^6.0.6",
+    "@types/node": "^16.18.0",
+    "@types/semver": "^7.5.0",
+    "@types/vscode": "1.74.0",
+    "typescript": "5.9.3"
   },
   "dependencies": {
-    "copy-paste": "^1.3.0",
-    "npm": "^6.14.8",
-    "semver": "^6.2.0"
+    "cross-spawn": "^7.0.6",
+    "semver": "^7.7.0"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
   }
 }

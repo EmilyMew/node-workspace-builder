@@ -3,37 +3,32 @@
  * Copyright 2019 Emily36107@outlook.com All rights reserved.
  */
 
-import Dep from "./Dep";
-import ExecutionStage from "./ExecutionStage";
-import Package from "./Package";
+import ExecutionStage from './ExecutionStage';
+import Pack from './Pack';
 
 /**
- * Execution context model.
+ * Execution context for a package in a single workspace run.
  *
  * @author Emily Wang
  * @since 2026.12.31
  */
 export default class ExecutionContext {
-  public startTime: Date;
-  public cleanStart: boolean;
-  public projectPkg: Package | null;
-  public dependencies: Dep[];
-  public depsToUpdateOrInstall: string[];
-  public stages: ExecutionStage[];
-  public currentStage: ExecutionStage | null;
+  readonly startTime = new Date();
+  readonly projectPkg = this.project.pkg;
+  readonly dependencies = { ...this.projectPkg.devDependencies, ...this.projectPkg.dependencies };
+  readonly depsToUpdateOrInstall: string[] = [];
+  readonly localModules: Pack[] = [];
+  readonly stages: ExecutionStage[] = [];
+  currentStage: ExecutionStage | null = null;
+  private cursor = 0;
 
-  constructor() {
-    this.startTime = new Date();
-    this.cleanStart = false;
-    this.projectPkg = null;
-    this.dependencies = [];
-    this.depsToUpdateOrInstall = [];
-    this.stages = [];
-    this.currentStage = null;
-  }
+  constructor(readonly project: Pack) {}
 
-  nextStage() {
-    this.currentStage = this.currentStage === null ? this.currentStage = this.stages[0] : this.stages[this.stages.indexOf(this.currentStage) + 1];
+  nextStage(): ExecutionStage | null {
+    this.currentStage = this.stages[this.cursor++] ?? null;
+    if (this.currentStage) {
+      this.currentStage.startTime = new Date();
+    }
     return this.currentStage;
   }
 }
