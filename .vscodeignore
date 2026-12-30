@@ -9,3 +9,6 @@ vsc-extension-quickstart.md
 **/*.map
 **/*.ts
 node_modules/@types/**
+test/**
+node_modules/**/test/**
+node_modules/**/.github/**
