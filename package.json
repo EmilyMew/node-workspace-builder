@@ -2,7 +2,7 @@
   "name": "node-workspace-builder",
   "displayName": "Node Workspace Builder",
   "description": "Build local Node.js modules and sync their outputs to dependent projects in the same workspace.",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "author": "Emily Wang <Emily36107@outlook.com>",
   "publisher": "EmilyWang",
   "repository": {

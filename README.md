@@ -1,14 +1,9 @@
 # Node Workspace Builder README
 <p>
   <a href="https://marketplace.visualstudio.com/items?itemName=EmilyWang.node-workspace-builder">
-    <img src="https://img.shields.io/visual-studio-marketplace/v/EmilyWang.node-workspace-builder.svg?style=flat-square">
+    <img src="https://img.shields.io/badge/VS%20Code-Install-007ACC?style=flat-square" alt="VS Code: Install">
   </a>
-  <a href="https://marketplace.visualstudio.com/items?itemName=EmilyWang.node-workspace-builder">
-    <img src="https://img.shields.io/visual-studio-marketplace/i/EmilyWang.node-workspace-builder.svg?style=flat-square">
-  </a>
-  <a href="https://marketplace.visualstudio.com/items?itemName=EmilyWang.node-workspace-builder">
-    <img src="https://img.shields.io/visual-studio-marketplace/r/EmilyWang.node-workspace-builder.svg?style=flat-square">
-  </a>
+  <img src="https://img.shields.io/github/package-json/v/EmilyMew/node-workspace-builder?style=flat-square&amp;label=repo" alt="Repository version">
 </p>
 
 Work by '996', sick in ICU. Keep your work-life balance, be a developer with happiness!
