@@ -2,13 +2,18 @@
 
 All notable changes to the "Node Workspace Builder" extension will be documented in this file.
 
-## 0.4.0 (unreleased)
+## 0.4.1
+- `Changed` Replaced the README badges with a VS Code install link and the version from the repository's `package.json`.
 
-- Plan workspace builds in dependency order and share work across projects.
-- Use host npm and wait for builds and output synchronization to complete.
-- Queue saves and commands, surface failures and keep subsequent builds runnable.
-- Keep source outputs and lockfiles. Limit cleaning to tracked, unchanged copies.
-- Require a trusted filesystem workspace on VS Code 1.74 or newer.
+## 0.4.0
+- `Changed` Updated the extension icon.
+- `Changed` Workspace builds now run in dependency order and build shared modules only once per run.
+- `Changed` Builds now use npm from the extension host's `PATH` by default. Set `node-workspace-builder.npmPath` to use a different installation.
+- `Changed` Cleaning now removes only tracked copies that have not been modified. Original build outputs and lockfiles are preserved.
+- `Changed` The extension now requires VS Code 1.74 or later and a trusted filesystem workspace.
+- `Fixed` Build tasks now wait for compilation and output synchronization to finish before reporting success.
+- `Fixed` Build requests triggered by saves and commands are queued. If a build fails, the extension reports the error and continues processing the queue.
+- `Removed` Removed the bundled copy of npm.
 
 ## 0.3.0
 - `Added` Added configuration `npmPath` to specify npm global path for npm.load(). Added to settings.
