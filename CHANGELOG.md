@@ -3,7 +3,7 @@
 All notable changes to the "Node Workspace Builder" extension will be documented in this file.
 
 ## 0.4.1
-- `Changed` Replaced the README badges with a VS Code install link and the version from the repository's `package.json`.
+- `Fixed` The Visual Studio Marketplace badges in `README.md` no longer displayed. Replaced them with a VS Code install badge and a version badge sourced from the repository's `package.json`.
 
 ## 0.4.0
 - `Changed` Updated the extension icon.
